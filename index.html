@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- bootstrap -->
+ <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+
+ <!-- font-awesome  cdn -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <title>User Directory</title>
+</head>
+<body>
+    <div class="container mt-5 ">
+               <table  class="table">
+  <thead>
+    <tr>
+      <th scope="col">Name</th>
+      <th scope="col">Email</th>
+      <th scope="col">City</th>
+       <th scope="col">Action</th>
+    </tr>
+  </thead>
+  <tbody   id="result01">
+  
+  </tbody>
+</table>
+    </div>
+ 
+</body>
+<script>
+ const getData = async () =>{
+    let result = await fetch ('https://jsonplaceholder.typicode.com/users');
+    let data = await result.json();
+
+
+    data.forEach ((eachData)=>{
+        let name = eachData.name;
+        let email = eachData.email;
+        let city = eachData.address.city;
+
+
+        result01.innerHTML += `  <tr>
+      <td id = "userName">${name}</td>
+      <td id = "userEmail">${email}</td>
+      <td id = "userCity">${city }</td>
+      <td><button onclick="save()"  type="button" class="btn btn-success"> <i class="fa-solid fa-floppy-disk" style="color: rgb(0, 0, 0);"></i></button> <button onclick="delete()"  type="button" class="btn btn-danger"><i class="fa-solid fa-trash" style="color: rgb(0, 0, 0);"></i></button></td>
+    </tr>`
+        
+    })
+
+ };
+
+
+
+  const save = (name,email,city) =>{
+
+        
+     let userDataObj = { name,email,city};
+
+
+
+       
+
+        let userDataArr = JSON.parse(localStorage.getItem('userDetails')) || [];
+       
+        userDataArr.push(userDataObj);
+    
+        localStorage.setItem('userDetails',JSON.stringify(userDataArr))
+
+         console.log(userDataObj);
+        
+  }
+  getData();
+
+
+
+
+</script>
+</html>
