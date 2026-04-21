@@ -56,25 +56,25 @@
 
 
 
-  // const save = (name,email,city) =>{
+  const save = (name,email,city) =>{
 
         
-  //    let userDataObj = { name,email,city};
+     let userDataObj = { name,email,city};
 
 
 
        
 
-  //       let userDataArr = JSON.parse(localStorage.getItem('userDetails')) || [];
+        let userDataArr = JSON.parse(localStorage.getItem('userDetails')) || [];
        
-  //       userDataArr.push(userDataObj);
+        userDataArr.push(userDataObj);
     
-  //       localStorage.setItem('userDetails',JSON.stringify(userDataArr))
+        localStorage.setItem('userDetails',JSON.stringify(userDataArr))
 
-  //        console.log(userDataObj);
+         console.log(userDataObj);
         
-  // }
-  // getData();
+  }
+  getData();
 
 
 
